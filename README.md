@@ -54,5 +54,20 @@ Source queries and outputs: `sql/00_profiling/`
 
 **Early read:** inside checkout, the largest leak is shipping → payment (39% of sessions drop). Cart → checkout is 77% by user but 55% by session, so many buyers return in a later visit. Next: segment by device and new vs returning.
 
+## Finding: who leaks (Step 5)
+Query: `sql/01_analysis/01_leak_by_segment.sql` (95% margins on shipping → payment)
+
+| Segment | Shipping → payment | Margin | Checkout → purchase |
+|---|---|---|---|
+| Desktop | 60.8% | ±1.2 | 42.9% |
+| Mobile | 62.1% | ±1.4 | 44.4% |
+| **New visitors** | **43.9%** | ±1.3 | **29.7%** |
+| **Returning visitors** | **81.7%** | ±1.1 | **59.6%** |
+
+- **Device does not explain the leak**: the desktop vs mobile gap (1.3 pts) is within the margin of error. The common "mobile checkout is worse" assumption is rejected for this store.
+- **First-time visitors do**: a 37.8-point gap at shipping → payment, far outside the margins.
+- **Caveat:** some first-session drop-offs may return and buy later, which also inflates returning-visitor rates. Step 7 (cohorts) measures how much lost revenue is delayed rather than gone.
+- Traffic-source splits are indicative only (21% of medium values hidden by Google).
+
 ## Status
-🚧 In progress: Day 1 done (setup, problem statement, profiling). Day 2: staging, session and funnel models built; 13 dbt checks pass. Next: find the leak by segment
+🚧 In progress: Day 1 done (setup, problem statement, profiling). Day 2: models built, 13 dbt checks pass. Day 3: leak located (first-time visitors at shipping → payment). Next: size the opportunity
