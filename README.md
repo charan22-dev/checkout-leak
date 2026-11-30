@@ -82,5 +82,18 @@ Opportunity = new-visitor shipping sessions × (benchmark − current shipping �
 
 **Caveats:** returning visitors are higher-intent, so the benchmark is generous; the window includes the holiday peak; some first-session drop-offs buy later (sized in Step 7); the dataset is obfuscated, so dollar figures are indicative.
 
+## Is the revenue lost or delayed? (Step 7)
+Queries: `sql/01_analysis/03_dropout_recovery.sql`, `sql/01_analysis/04_weekly_cohorts.sql`
+
+First-time visitors who reached shipping but not payment (first session on or before 1 Jan 2021, so everyone has a full 30-day follow-up):
+
+| Drop-outs | Came back within 30 days | Bought within 30 days | Revenue recovered |
+|---|---|---|---|
+| 2,986 | 330 (11.1%) | **37 (1.2%)** | $3,865 |
+
+- **98.8% of the leak is lost, not delayed.** The planning case barely moves: $24,139 → about **$23,850** after recovery.
+- Recovery is a lower bound: GA4 identifies users by browser cookie, so cross-device returns are missed.
+- **Retention is low:** 3–6% of new users return in week 1, 0.2–0.4% by week 8. December (holiday) cohorts retain worst (2.4–3.1% in week 1). A first visit that leaks rarely gets a second chance.
+
 ## Status
-🚧 In progress: Day 1 done (setup, problem statement, profiling). Day 2: models built, 13 dbt checks pass. Day 3: leak located (first-time visitors at shipping → payment). Day 4: opportunity sized ($24k planning case). Next: cohort check (delayed vs lost)
+🚧 In progress: Day 1 done (setup, problem statement, profiling). Day 2: models built, 13 dbt checks pass. Day 3: leak located (first-time visitors at shipping → payment). Day 4: opportunity sized ($24k planning case). Day 5: cohort check done (98.8% of leak is lost). Next: A/B test design
