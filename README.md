@@ -69,5 +69,18 @@ Query: `sql/01_analysis/01_leak_by_segment.sql` (95% margins on shipping → pay
 - **Caveat:** some first-session drop-offs may return and buy later, which also inflates returning-visitor rates. Step 7 (cohorts) measures how much lost revenue is delayed rather than gone.
 - Traffic-source splits are indicative only (21% of medium values hidden by Google).
 
+## What fixing it is worth (Step 6)
+Query: `sql/01_analysis/02_opportunity_sizing.sql`
+
+Opportunity = new-visitor shipping sessions × (benchmark − current shipping → payment rate) × payment → purchase rate × AOV. Benchmark = returning-visitor rate (81.7%), treated as a ceiling.
+
+| Scenario | Shipping → payment | Extra orders | Extra revenue (92 days) | Lift on total |
+|---|---|---|---|---|
+| **Close 25% of gap (planning case)** | 43.9% → 53.4% | 382 | **$24,139** | **+7.1%** |
+| Close 50% | 43.9% → 62.8% | 764 | $48,278 | +14.2% |
+| Close 100% (ceiling) | 43.9% → 81.7% | 1,527 | $96,557 | +28.4% |
+
+**Caveats:** returning visitors are higher-intent, so the benchmark is generous; the window includes the holiday peak; some first-session drop-offs buy later (sized in Step 7); the dataset is obfuscated, so dollar figures are indicative.
+
 ## Status
-🚧 In progress: Day 1 done (setup, problem statement, profiling). Day 2: models built, 13 dbt checks pass. Day 3: leak located (first-time visitors at shipping → payment). Next: size the opportunity
+🚧 In progress: Day 1 done (setup, problem statement, profiling). Day 2: models built, 13 dbt checks pass. Day 3: leak located (first-time visitors at shipping → payment). Day 4: opportunity sized ($24k planning case). Next: cohort check (delayed vs lost)
