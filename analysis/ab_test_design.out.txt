@@ -1,0 +1,9 @@
+Baseline purchase rate (new visitors reaching shipping): 29.7%
+Eligible sessions per day: 65
+Step 6 planning case = +6.4 points
+
+Lift (pts)   Target   Per arm    Total   Days
+       2.0    31.7%     8,354   16,708    258
+       3.0    32.7%     3,745    7,490    116
+       5.0    34.7%     1,370    2,740     43
+       6.4    36.1%       845    1,690     27

@@ -95,5 +95,31 @@ First-time visitors who reached shipping but not payment (first session on or be
 - Recovery is a lower bound: GA4 identifies users by browser cookie, so cross-device returns are missed.
 - **Retention is low:** 3–6% of new users return in week 1, 0.2–0.4% by week 8. December (holiday) cohorts retain worst (2.4–3.1% in week 1). A first visit that leaks rarely gets a second chance.
 
+## A/B test design (Step 8)
+Script: `analysis/ab_test_design.py` (statsmodels power analysis, 95% confidence, 80% power)
+
+**Hypothesis:** letting first-time visitors check out as a guest (no forced account), with trust signals at the payment step, raises the share who complete their purchase. Rationale: Baymard Institute's abandonment survey lists distrust of the site with card details (19%) and forced account creation (18%) among the top reasons; both hit first-time visitors harder than returning ones. *To verify against the live checkout before running.*
+
+| Item | Choice |
+|---|---|
+| Who is in the test | First-time visitors who reach the shipping step |
+| Randomisation | 50/50 by `user_pseudo_id`; one first session per user, so units are independent |
+| Primary metric | Purchase rate of eligible sessions (baseline **29.7%**) |
+| Minimum detectable effect | **+6.4 pts** (the Step 6 planning case) |
+| Sample size | 845 per arm, 1,690 total |
+| Duration | 65 eligible sessions/day → 27 days → **run 4 full weeks** (covers weekday cycles) |
+| Guardrails | Average order value; returning-visitor conversion; payment declines/errors; refund rate |
+| Decision rule | Fixed horizon, no peeking. Ship if primary is up with p < 0.05 and no guardrail is significantly worse |
+| Sanity check | Sample ratio mismatch test (chi-square) on arm sizes before reading results |
+
+| Lift (pts) | Sessions needed | Days |
+|---|---|---|
+| +2.0 | 16,708 | 258 |
+| +3.0 | 7,490 | 116 |
+| +5.0 | 2,740 | 43 |
+| **+6.4** | **1,690** | **27** |
+
+**Takeaway:** with ~65 eligible sessions a day, this store can only detect large effects in a reasonable time, so it should test bold changes (guest checkout), not small tweaks. Run outside the Nov–Jan holiday peak and re-check the baseline in a pre-period first.
+
 ## Status
-🚧 In progress: Day 1 done (setup, problem statement, profiling). Day 2: models built, 13 dbt checks pass. Day 3: leak located (first-time visitors at shipping → payment). Day 4: opportunity sized ($24k planning case). Day 5: cohort check done (98.8% of leak is lost). Next: A/B test design
+🚧 In progress: Day 1 done (setup, problem statement, profiling). Day 2: models built, 13 dbt checks pass. Day 3: leak located (first-time visitors at shipping → payment). Day 4: opportunity sized ($24k planning case). Day 5: cohort check done (98.8% of leak is lost). Day 6: A/B test designed (4 weeks, +6.4 pt MDE). Next: Looker Studio dashboard
