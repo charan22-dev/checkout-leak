@@ -121,5 +121,22 @@ Script: `analysis/ab_test_design.py` (statsmodels power analysis, 95% confidence
 
 **Takeaway:** with ~65 eligible sessions a day, this store can only detect large effects in a reasonable time, so it should test bold changes (guest checkout), not small tweaks. Run outside the Nov–Jan holiday peak and re-check the baseline in a pre-period first.
 
+## Twist: the leak shrank in mid-December (Step 6b)
+Queries: `sql/01_analysis/05_weekly_ship_to_pay.sql`, `sql/01_analysis/06_opportunity_by_period.sql`
+
+New-visitor shipping → payment rose slowly through November (25–44%), then **jumped from 44.2% to 62.3% in the week of 14 Dec** and stayed at 60–67%. Returning visitors stayed flat at ~74–85% throughout.
+
+| Period | Days | New: ship → pay | Returning | Gap | Closing 25% of gap, per quarter |
+|---|---|---|---|---|---|
+| Before 14 Dec | 43 | 36.3% | 81.7% | 45.4 pts | ~$49,300 |
+| From 14 Dec | 49 | 63.1% | 81.6% | 18.6 pts | ~$5,300 |
+
+**What this changes:** the full-period average (43.9%, $24k planning case) mixes two very different regimes. At the current (post-14 Dec) rate, the remaining opportunity is ~$5k per quarter.
+
+**Revised recommendation:**
+1. Find out what changed in the week of 14 Dec (checkout or site release, shipping options or cut-off messaging, promotion or traffic mix) and make sure it is kept.
+2. Monitor new-visitor shipping → payment weekly on the dashboard, especially before the next November peak; investigate if it falls below ~55%.
+3. Deprioritise the guest-checkout A/B test: with an ~18-pt gap and ~35 eligible sessions a day since 14 Dec, it would take most of a year to read (rough estimate).
+
 ## Status
-🚧 In progress: Day 1 done (setup, problem statement, profiling). Day 2: models built, 13 dbt checks pass. Day 3: leak located (first-time visitors at shipping → payment). Day 4: opportunity sized ($24k planning case). Day 5: cohort check done (98.8% of leak is lost). Day 6: A/B test designed (4 weeks, +6.4 pt MDE). Next: Looker Studio dashboard
+🚧 In progress: Day 1 done (setup, problem statement, profiling). Day 2: models built, 13 dbt checks pass. Day 3: leak located (first-time visitors at shipping → payment). Day 4: opportunity sized ($24k planning case). Day 5: cohort check done (98.8% of leak is lost). Day 6: A/B test designed (4 weeks, +6.4 pt MDE). Next: dashboard (in progress), memo
