@@ -8,6 +8,15 @@
 
 **Success metric:** Checkout-to-purchase conversion rate, measured per session.
 
+## Dashboard
+**Live dashboard:** https://datastudio.google.com/reporting/4722d74e-02bf-428e-ae82-efe90d63ade2
+
+![Dashboard overview](images/dashboard_overview.png)
+
+| New vs returning visitors, by week | Checkout funnel |
+|---|---|
+| ![Trend](images/trend_new_vs_returning.png) | ![Funnel](images/checkout_funnel.png) |
+
 ## Metric definitions
 - **Session:** `user_pseudo_id` + `ga_session_id`.
 - **Funnel steps (per session, in order):** `view_item` → `add_to_cart` → `begin_checkout` → `add_shipping_info` → `add_payment_info` → `purchase`.
@@ -139,4 +148,4 @@ New-visitor shipping → payment rose slowly through November (25–44%), then *
 3. Deprioritise the guest-checkout A/B test: with an ~18-pt gap and ~35 eligible sessions a day since 14 Dec, it would take most of a year to read (rough estimate).
 
 ## Status
-🚧 In progress: Day 1 done (setup, problem statement, profiling). Day 2: models built, 13 dbt checks pass. Day 3: leak located (first-time visitors at shipping → payment). Day 4: opportunity sized ($24k planning case). Day 5: cohort check done (98.8% of leak is lost). Day 6: A/B test designed (4 weeks, +6.4 pt MDE). Next: dashboard (in progress), memo
+🚧 In progress: Day 1 done (setup, problem statement, profiling). Day 2: models built, 13 dbt checks pass. Day 3: leak located (first-time visitors at shipping → payment). Day 4: opportunity sized ($24k planning case). Day 5: cohort check done (98.8% of leak is lost). Day 6: A/B test designed (4 weeks, +6.4 pt MDE). Day 7: dashboard live (Data Studio). Next: 1-page memo
